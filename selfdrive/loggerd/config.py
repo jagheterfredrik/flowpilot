@@ -1,18 +1,16 @@
 import os
 from common.path import flowpilot_root
 from system.hardware import PC
-from common.path import external_android_storage
-from common.system import is_android
 
 if os.environ.get('LOG_ROOT', False):
   ROOT = os.environ['LOG_ROOT']
 else:
   ROOT = os.path.join(flowpilot_root(), ".flowdrive", "media", "0", "realdata")
 
-if is_android():
-  VIDEO_LOGS = os.path.join(external_android_storage(), "flowpilot", ".flowdrive", "media", "0", "videos")
-else:
-  VIDEO_LOGS = os.path.join(os.path.dirname(ROOT), "videos")
+# Keep videos in app-private storage: the app no longer requests
+# MANAGE_EXTERNAL_STORAGE (see 69d26f1), so /sdcard is not writable and
+# makedirs() there crashes thermald on import.
+VIDEO_LOGS = os.path.join(os.path.dirname(ROOT), "videos")
 os.makedirs(ROOT, exist_ok=True)
 os.makedirs(VIDEO_LOGS, exist_ok=True)
 
