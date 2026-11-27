@@ -102,7 +102,7 @@ android.api = 31
 android.minapi = 24
 
 # (str) Android NDK version to use
-#android.ndk = 19c
+android.ndk = 25b
 
 # (int) Android NDK API to use (optional). This is the minimum API your app will support. 
 #android.ndk_api = 21
@@ -165,6 +165,9 @@ android.accept_sdk_license = True
 
 # (str) python-for-android branch to use, defaults to stable
 p4a.branch = develop
+
+# (str) pin p4a develop to a known-good commit (NDK 25b, Python 3.11)
+p4a.commit = 9b0eed1502ed2b8c8dceb404091e151ba87a2092
 
 # (str) OUYA Console category. Should be one of GAME or APP
 # If you leave this blank, OUYA support will not be enabled

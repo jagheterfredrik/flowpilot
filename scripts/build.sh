@@ -6,7 +6,7 @@ source ~/.venv/bin/activate
 build_flowy() {
   echo "Building flowy..."
   cd flowy
-  CI=1 buildozer android debug
+  CI=1 PIP_CONSTRAINT="$PWD/pip-constraints.txt" buildozer android debug
   cd -
 
   cp flowy/bin/openpilot-0.1-arm64-v8a-debug.aar android/libs

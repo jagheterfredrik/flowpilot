@@ -28,6 +28,13 @@ class AcadosRecipe(Recipe):
                         join(self.ctx.ndk_dir, 'build', 'cmake',
                              'android.toolchain.cmake')),
                     '-DCMAKE_ASM_FLAGS=-DOS_LINUX',
+                    # acados v0.2.2 (qpOASES_e) predates clang 16 making
+                    # implicit declarations hard errors in newer NDKs.
+                    '-DCMAKE_C_FLAGS=-include stdlib.h '
+                    '-Wno-error=implicit-function-declaration '
+                    '-Wno-error=implicit-int '
+                    '-Wno-error=int-conversion '
+                    '-Wno-error=incompatible-function-pointer-types',
                     '-DACADOS_WITH_QPOASES=ON',
                     '-UBLASFEO_TARGET',
                     '-DBLASFEO_TARGET=ARMV8A_ARM_CORTEX_A57',

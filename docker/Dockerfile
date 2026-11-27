@@ -8,5 +8,5 @@ RUN make && make install
 
 RUN python3 -m venv ~/.venv
 RUN ~/.venv/bin/pip install buildozer setuptools cython
-RUN ~/.venv/bin/pip install scons numpy pycryptodome pycapnp
-RUN ~/.venv/bin/pip install pyyaml certifi hatanaka casadi future-fstrings
+RUN ~/.venv/bin/pip install scons "numpy<2" pycryptodome pycapnp
+RUN ~/.venv/bin/pip install pyyaml certifi hatanaka casadi future-fstrings "numpy<2"

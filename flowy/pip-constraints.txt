@@ -1,0 +1,6 @@
+# Pin host build tooling used by python-for-android's PyProjectRecipe
+# (numpy etc.) to versions contemporary with the pinned p4a commit.
+# virtualenv>=21 breaks the isolated build env with p4a's hostpython
+# ("No module named '_posixsubprocess'").
+build==1.2.2.post1
+virtualenv==20.29.3
